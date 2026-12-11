@@ -1,0 +1,26 @@
+[build-system]
+requires = ["maturin>=1.5"]
+build-backend = "maturin"
+
+[project]
+name = "astro-app"
+description = "Python bindings for astro-app: FITS/XISF I/O, star detection, debayering, previews and stacking"
+requires-python = ">=3.9"
+license = { text = "MIT OR Apache-2.0" }
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+numpy = ["numpy"]
+
+[tool.maturin]
+manifest-path = "../crates/astro-py/Cargo.toml"
+module-name = "astro_app._native"
+python-source = "."
+# Wheels include the stacking pipeline (astro_app.stack()).
+features = ["pipeline"]

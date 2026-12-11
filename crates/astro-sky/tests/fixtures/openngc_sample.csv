@@ -1,0 +1,7 @@
+Name;Type;RA;Dec;Const;MajAx;MinAx;PosAng;B-Mag;V-Mag;J-Mag;H-Mag;K-Mag;SurfBr;Hubble;Pax;Pm-RA;Pm-Dec;RadVel;Redshift;Cstar U-Mag;Cstar B-Mag;Cstar V-Mag;M;NGC;IC;Cstar Names;Identifiers;Common names;NED notes;OpenNGC notes;Sources
+NGC0224;G;00:42:44.3;+41:16:09;And;178.0;63.0;35;;3.4;;;;;;;;;;;;;;031;;;;;Andromeda Galaxy;;;
+NGC1976;Cl+N;05:35:16.50;-05:23:23.0;Ori;90.0;60.0;;;4.0;;;;;;;;;;;;;;042;;;;LBN 974;Great Orion Nebula,Orion Nebula;;;
+NGC5194;G;13:29:52.7;+47:11:43;CVn;11.2;6.9;;;8.4;;;;;;;;;;;;;;051;;;;;Whirlpool Galaxy;;;
+NGC6205;GCl;16:41:41.2;+36:27:36;Her;20.0;;;;5.8;;;;;;;;;;;;;;013;;;;;Hercules Globular Cluster;;;
+NGC7000;HII;20:59:17.1;+44:31:44;Cyg;120.0;100.0;;;;;;;;;;;;;;;;;;;;;;North America Nebula;;;
+NGC9999;Dup;;;;;;;;;;;;;;;;;;;;;;;1976;;;;;;synthetic duplicate row for tests;

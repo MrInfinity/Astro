@@ -1,0 +1,21 @@
+[package]
+name = "astro-solve"
+description = "WCS, plate-solver adapters (ASTAP, astrometry.net) and polar alignment for astro-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+astro-core = { version = "0.1.0", path = "../astro-core" }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+
+[dev-dependencies]
+astro-io = { version = "0.1.0", path = "../astro-io" }
+astro-sky = { version = "0.1.0", path = "../astro-sky" }
+tempfile = "3"
+
+[lints]
+workspace = true

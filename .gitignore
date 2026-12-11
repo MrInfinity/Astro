@@ -1,0 +1,13 @@
+/target/
+**/node_modules/
+/web/dist/
+/datasets/data/
+*.log
+.DS_Store
+Thumbs.db
+# Nikon SDK is user-supplied and must never be committed (proprietary, non-redistributable)
+/third_party/NikonSDK/
+# local scratch output from the CLI
+/out/
+# default astrod data folder when run from the repo (captures, library, keys)
+/astro-data/

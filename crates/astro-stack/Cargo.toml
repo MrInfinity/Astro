@@ -1,0 +1,20 @@
+[package]
+name = "astro-stack"
+description = "Normalization, pixel rejection, weighting, streaming integration and drizzle for astro-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+astro-core = { version = "0.1.0", path = "../astro-core" }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

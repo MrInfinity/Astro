@@ -1,0 +1,3 @@
+astro_app/_native.pyd
+astro_app/_native*.so
+__pycache__/

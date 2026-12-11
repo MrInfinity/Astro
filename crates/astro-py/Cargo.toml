@@ -1,0 +1,36 @@
+[package]
+name = "astro-py"
+description = "Python bindings (PyO3) for astro-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "astro_app"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+# Legacy switch that stops linking libpython on Unix (PyO3 >= 0.27 prefers the
+# PYO3_BUILD_EXTENSION_MODULE environment variable, which maturin sets automatically).
+# It has no effect on Windows. Keep it off for `cargo test`.
+extension-module = ["pyo3/extension-module"]
+# `astro_app.stack()`: the full pre-processing pipeline.
+pipeline = ["dep:astro-pipeline", "dep:serde_json"]
+
+[dependencies]
+astro-core = { version = "0.1.0", path = "../astro-core" }
+astro-io = { version = "0.1.0", path = "../astro-io" }
+astro-stars = { version = "0.1.0", path = "../astro-stars" }
+astro-stack = { version = "0.1.0", path = "../astro-stack" }
+astro-calib = { version = "0.1.0", path = "../astro-calib" }
+astro-pipeline = { version = "0.1.0", path = "../astro-pipeline", optional = true }
+pyo3 = { version = "0.30", features = ["abi3-py39"] }
+pythonize = "0.30"
+serde_json = { version = "1.0.157", optional = true }
+
+[lints]
+workspace = true

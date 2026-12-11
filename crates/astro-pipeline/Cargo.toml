@@ -1,0 +1,28 @@
+[package]
+name = "astro-pipeline"
+description = "Pre-processing pipeline (calibrate, grade, register, integrate) and job specs for astro-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+astro-core = { version = "0.1.0", path = "../astro-core" }
+astro-io = { version = "0.1.0", path = "../astro-io" }
+astro-stars = { version = "0.1.0", path = "../astro-stars" }
+astro-stack = { version = "0.1.0", path = "../astro-stack" }
+astro-calib = { version = "0.1.0", path = "../astro-calib" }
+astro-register = { version = "0.1.0", path = "../astro-register" }
+astro-post = { version = "0.1.0", path = "../astro-post" }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+jiff = "1.1.1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

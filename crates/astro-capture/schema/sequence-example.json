@@ -1,0 +1,48 @@
+{
+  "schema": "astro-app/sequence@1",
+  "name": "M42 2026-12-20",
+  "preconditions": [
+    { "type": "sun_below", "deg": -18.0 },
+    { "type": "altitude_above", "deg": 25.0 }
+  ],
+  "blocks": [
+    { "type": "guide_start", "settle": { "pixels": 1.5, "time": 10.0, "timeout": 60.0 } },
+    {
+      "type": "target",
+      "name": "M42",
+      "ra_deg": 83.822,
+      "dec_deg": -5.391,
+      "instructions": [
+        { "type": "expose", "kind": "light", "exposure_s": 180.0, "iso": 800 }
+      ],
+      "loop_until": { "type": "count", "n": 60 },
+      "dither": {
+        "every_n": 3,
+        "amount_px": 5.0,
+        "ra_only": null,
+        "settle": { "pixels": 1.5, "time": 10.0, "timeout": 60.0 }
+      },
+      "auto_reject": {
+        "enabled": true,
+        "baseline_frames": 10,
+        "min_baseline": 3,
+        "max_hfr_ratio": 1.3,
+        "min_star_ratio": 0.5,
+        "max_eccentricity": 0.6,
+        "max_background_change": 0.5,
+        "min_stars": null,
+        "reject_on_guide_loss": true
+      }
+    },
+    { "type": "guide_stop" },
+    {
+      "type": "calibration",
+      "kind": "dark",
+      "count": 20,
+      "exposure_s": 180.0,
+      "iso": 800,
+      "prompt": "Cover the scope for darks, then press Resume"
+    },
+    { "type": "calibration", "kind": "bias", "count": 50, "exposure_s": 0.00025, "iso": 800 }
+  ]
+}

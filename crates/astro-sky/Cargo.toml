@@ -1,0 +1,20 @@
+[package]
+name = "astro-sky"
+description = "Time, coordinates, ephemerides, twilight and target visibility for astro-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+astro-core = { version = "0.1.0", path = "../astro-core" }
+jiff = { version = "1.1.1", features = ["serde"] }
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = "2.0.21"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json = "1.0.157"

@@ -1,0 +1,21 @@
+[package]
+name = "astro-devices"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+astro-core = { version = "0.1.0", path = "../astro-core" }
+async-trait = "0.1.92"
+jiff = "1.1.1"
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["sync", "time", "rt", "macros"] }
+tokio-util = "0.7.20"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "time", "sync"] }

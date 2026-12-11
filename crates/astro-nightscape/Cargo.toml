@@ -1,0 +1,26 @@
+[package]
+name = "astro-nightscape"
+description = "Nightscape (Milky Way over a landscape) stacking for astro-app: separate sky and foreground integration blended through a mask"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+astro-core = { version = "0.1.0", path = "../astro-core" }
+astro-io = { version = "0.1.0", path = "../astro-io" }
+astro-calib = { version = "0.1.0", path = "../astro-calib" }
+astro-stars = { version = "0.1.0", path = "../astro-stars" }
+astro-register = { version = "0.1.0", path = "../astro-register" }
+astro-stack = { version = "0.1.0", path = "../astro-stack" }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

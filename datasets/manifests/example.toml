@@ -1,0 +1,25 @@
+# Example dataset manifest. Replace the entries with output from
+#   py scripts/datasets.py hash <folder> --name <name>
+schema = "astro-app/dataset@1"
+name = "example"
+description = "Template: two lights and a bias from a D5600 session (hashes are placeholders)"
+license = "private (own data, not redistributable)"
+
+[[files]]
+path = "lights/DSC_0001.NEF"
+size = 0
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+kind = "light"
+# url = "https://example.org/DSC_0001.NEF"   # optional: lets `fetch` download it
+
+[[files]]
+path = "bias/DSC_0100.NEF"
+size = 0
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+kind = "bias"
+
+# Added in M1: expected quality of the stacked result.
+# [expect]
+# stars_min = 800
+# fwhm_px_max = 3.2
+# noise_adu_max = 4.0

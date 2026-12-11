@@ -1,0 +1,25 @@
+[package]
+name = "astro-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+astro-core = { version = "0.1.0", path = "../astro-core" }
+astro-raw = { version = "0.1.0", path = "../astro-raw" }
+flate2 = "1.1.11"
+jiff = "1.1.1"
+jpeg-encoder = "0.7.1"
+lz4_flex = "0.14.2"
+png = "0.18.1"
+quick-xml = "0.42.0"
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = "2.0.21"
+tiff = { version = "0.11.3", default-features = false }
+
+[dev-dependencies]
+tempfile = "3.27.0"

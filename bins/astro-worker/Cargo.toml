@@ -1,0 +1,15 @@
+[package]
+name = "astro-worker"
+description = "Out-of-process job runner for astro-app (stacking, rendering)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+astro-pipeline = { version = "0.1.0", path = "../../crates/astro-pipeline" }
+serde_json = "1"
+
+[lints]
+workspace = true

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="astro-app">
+<title>Gallery</title>
+<style>
+  :root { --bg: #0b0e13; --panel: #151a22; --fg: #e3e7ee; --muted: #8b95a5; --accent: #78b0ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 28px 24px 8px; }
+  h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: .02em; }
+  #count { color: var(--muted); margin-top: 4px; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; padding: 16px 24px 40px; }
+  .tile { background: var(--panel); border-radius: 10px; overflow: hidden; cursor: pointer; border: 1px solid #1f2632; transition: transform .12s, border-color .12s; }
+  .tile:hover, .tile:focus { transform: translateY(-2px); border-color: var(--accent); outline: none; }
+  .tile img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #000; }
+  .tile .meta { padding: 8px 12px 10px; }
+  .tile .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .s { color: var(--muted); font-size: 13px; }
+  #lb { position: fixed; inset: 0; background: rgba(0, 0, 0, .94); display: none; flex-direction: column; z-index: 10; }
+  #lb.open { display: flex; }
+  #lb .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; flex-wrap: wrap; }
+  #lb .bar .title { font-weight: 600; margin-right: auto; }
+  #lb button, #lb a { background: #1d2430; color: var(--fg); border: 1px solid #2b3544; border-radius: 6px; padding: 5px 12px; font: inherit; cursor: pointer; text-decoration: none; }
+  #lb button.on { border-color: var(--accent); color: var(--accent); }
+  #lb button:disabled { opacity: .35; cursor: default; }
+  #lb .stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 0 14px 14px; }
+  #lb .stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #lb .info { color: var(--muted); font-size: 13px; padding: 0 14px 12px; }
+  .empty { color: var(--muted); padding: 24px; }
+</style>
+</head>
+<body>
+<header><h1 id="title">Gallery</h1><div id="count"></div></header>
+<main id="grid"></main>
+<div id="lb" role="dialog" aria-modal="true">
+  <div class="bar">
+    <span class="title" id="lb-title"></span>
+    <button id="v-image" class="on">Image</button>
+    <button id="v-annotated">Annotated</button>
+    <button id="v-card">Card</button>
+    <a id="lb-full" target="_blank" rel="noopener">Full size</a>
+    <button id="lb-prev" aria-label="Previous">&larr;</button>
+    <button id="lb-next" aria-label="Next">&rarr;</button>
+    <button id="lb-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="stage"><img id="lb-img" alt=""></div>
+  <div class="info" id="lb-info"></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var items = [], cur = -1, view = "image";
+
+  function subtitle(e) {
+    var parts = [];
+    if (e.target && e.target !== e.title) parts.push(e.target);
+    if (e.integration) parts.push(e.integration);
+    if (e.date) parts.push(String(e.date).slice(0, 10));
+    return parts.join(" · ");
+  }
+
+  function render(index) {
+    document.title = index.title || "Gallery";
+    $("title").textContent = index.title || "Gallery";
+    items = Array.isArray(index.images) ? index.images : [];
+    $("count").textContent = items.length + (items.length === 1 ? " image" : " images");
+    var grid = $("grid");
+    grid.textContent = "";
+    if (!items.length) {
+      var p = document.createElement("p"); p.className = "empty"; p.textContent = "No images yet."; grid.appendChild(p);
+    }
+    items.forEach(function (e, i) {
+      var tile = document.createElement("div");
+      tile.className = "tile"; tile.tabIndex = 0;
+      var img = document.createElement("img");
+      img.loading = "lazy"; img.src = e.thumb; img.alt = e.title || e.slug;
+      var meta = document.createElement("div"); meta.className = "meta";
+      var t = document.createElement("div"); t.className = "t"; t.textContent = e.title || e.slug;
+      var s = document.createElement("div"); s.className = "s"; s.textContent = subtitle(e);
+      meta.appendChild(t); meta.appendChild(s);
+      tile.appendChild(img); tile.appendChild(meta);
+      tile.addEventListener("click", function () { open(i); });
+      tile.addEventListener("keydown", function (ev) { if (ev.key === "Enter") open(i); });
+      grid.appendChild(tile);
+    });
+    var hash = decodeURIComponent(location.hash.slice(1));
+    if (hash) { items.forEach(function (e, i) { if (e.slug === hash) open(i); }); }
+  }
+
+  function show() {
+    var e = items[cur]; if (!e) return;
+    if (view === "annotated" && !e.annotated) view = "image";
+    if (view === "card" && !e.card) view = "image";
+    var src = view === "annotated" ? e.annotated : view === "card" ? e.card : (e.large || e.web);
+    $("lb-img").src = src;
+    $("lb-img").alt = e.title || e.slug;
+    $("lb-title").textContent = e.title || e.slug;
+    $("lb-info").textContent = subtitle(e);
+    $("lb-full").href = e.full;
+    $("v-annotated").disabled = !e.annotated;
+    $("v-card").disabled = !e.card;
+    ["image", "annotated", "card"].forEach(function (v) { $("v-" + v).className = v === view ? "on" : ""; });
+    history.replaceState(null, "", "#" + encodeURIComponent(e.slug));
+  }
+
+  function open(i) { cur = i; $("lb").className = "open"; show(); }
+  function close() { $("lb").className = ""; cur = -1; history.replaceState(null, "", location.pathname + location.search); }
+  function step(d) { if (cur < 0 || !items.length) return; cur = (cur + d + items.length) % items.length; show(); }
+
+  $("v-image").onclick = function () { view = "image"; show(); };
+  $("v-annotated").onclick = function () { view = "annotated"; show(); };
+  $("v-card").onclick = function () { view = "card"; show(); };
+  $("lb-prev").onclick = function () { step(-1); };
+  $("lb-next").onclick = function () { step(1); };
+  $("lb-close").onclick = close;
+  $("lb").addEventListener("click", function (ev) { if (ev.target.className === "stage") close(); });
+  document.addEventListener("keydown", function (ev) {
+    if (cur < 0) return;
+    if (ev.key === "Escape") close();
+    else if (ev.key === "ArrowLeft") step(-1);
+    else if (ev.key === "ArrowRight") step(1);
+    else if (ev.key === "a") { view = view === "annotated" ? "image" : "annotated"; show(); }
+    else if (ev.key === "c") { view = view === "card" ? "image" : "card"; show(); }
+  });
+
+  fetch("index.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(function () { render({ images: [] }); });
+})();
+</script>
+</body>
+</html>
